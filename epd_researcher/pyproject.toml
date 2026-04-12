@@ -1,0 +1,24 @@
+[project]
+name = "epd_researcher"
+version = "0.1.0"
+description = "epd-researcher using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]==1.14.1"
+]
+
+[project.scripts]
+epd_researcher = "epd_researcher.main:run"
+run_crew = "epd_researcher.main:run"
+train = "epd_researcher.main:train"
+replay = "epd_researcher.main:replay"
+test = "epd_researcher.main:test"
+run_with_trigger = "epd_researcher.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"

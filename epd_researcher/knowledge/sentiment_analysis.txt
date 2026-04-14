@@ -1,0 +1,4 @@
+Summary of #epd-leadership Slack Channel (Last 72 Hours):
+- "We are being asked to build features without the Snowflake service accounts ready. It's manual work and it's slow."
+- "The Turbo-Checkout project is being prioritized over the Node 12 security migration. This is technical debt suicide."
+- "Glean search shows 4 different versions of the PII scrubbing protocol. Which one is the 'Miro Native' standard?" [cite: 10]

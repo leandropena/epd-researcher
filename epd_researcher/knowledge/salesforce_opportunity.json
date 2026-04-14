@@ -1,0 +1,7 @@
+{
+    "Opportunity": "Global Retail Corp - AI Transformation",
+    "Value": "$1,450,000",
+    "Stage": "Closing",
+    "Technical_Requirement": "Turbo-Checkout UI must be live by Sept 15.",
+    "Architect_Note": "Customer is skeptical about PII handling in the new AI flow. Requires manual security sign-off."
+  }

@@ -18,8 +18,17 @@ def run():
     Run the crew.
     """
     inputs = {
-        'topic': 'AI LLMs',
-        'current_year': str(datetime.now().year)
+        "presentation_scope": "EPD mocked integration demo",
+        "target_board_reference": "https://miro.com/app/board/uXjVGmGIQkE=/",
+        "target_frame_title": "EPD-Docs",
+        "source_files": ", ".join(
+            [
+                "crewai/crew-test/epd-researcher/epd_researcher/knowledge/salesforce_opportunity.json",
+                "crewai/crew-test/epd-researcher/epd_researcher/knowledge/sentiment_analysis.txt",
+                "crewai/crew-test/epd-researcher/epd_researcher/knowledge/snowflake_kpi_q3.md",
+            ]
+        ),
+        "current_year": str(datetime.now().year),
     }
 
     try:
@@ -33,8 +42,17 @@ def train():
     Train the crew for a given number of iterations.
     """
     inputs = {
-        "topic": "AI LLMs",
-        'current_year': str(datetime.now().year)
+        "presentation_scope": "EPD mocked integration demo",
+        "target_board_reference": "https://miro.com/app/board/uXjVGmGIQkE=/",
+        "target_frame_title": "EPD-Docs",
+        "source_files": ", ".join(
+            [
+                "crewai/crew-test/epd-researcher/epd_researcher/knowledge/salesforce_opportunity.json",
+                "crewai/crew-test/epd-researcher/epd_researcher/knowledge/sentiment_analysis.txt",
+                "crewai/crew-test/epd-researcher/epd_researcher/knowledge/snowflake_kpi_q3.md",
+            ]
+        ),
+        "current_year": str(datetime.now().year),
     }
     try:
         EpdResearcher().crew().train(n_iterations=int(sys.argv[1]), filename=sys.argv[2], inputs=inputs)
@@ -57,8 +75,17 @@ def test():
     Test the crew execution and returns the results.
     """
     inputs = {
-        "topic": "AI LLMs",
-        "current_year": str(datetime.now().year)
+        "presentation_scope": "EPD mocked integration demo",
+        "target_board_reference": "https://miro.com/app/board/uXjVGmGIQkE=/",
+        "target_frame_title": "EPD-Docs",
+        "source_files": ", ".join(
+            [
+                "crewai/crew-test/epd-researcher/epd_researcher/knowledge/salesforce_opportunity.json",
+                "crewai/crew-test/epd-researcher/epd_researcher/knowledge/sentiment_analysis.txt",
+                "crewai/crew-test/epd-researcher/epd_researcher/knowledge/snowflake_kpi_q3.md",
+            ]
+        ),
+        "current_year": str(datetime.now().year),
     }
 
     try:
@@ -83,8 +110,11 @@ def run_with_trigger():
 
     inputs = {
         "crewai_trigger_payload": trigger_payload,
-        "topic": "",
-        "current_year": ""
+        "presentation_scope": trigger_payload.get("presentation_scope", "EPD mocked integration demo"),
+        "target_board_reference": trigger_payload.get("target_board_reference", ""),
+        "target_frame_title": trigger_payload.get("target_frame_title", "EPD-Docs"),
+        "source_files": trigger_payload.get("source_files", ""),
+        "current_year": str(datetime.now().year),
     }
 
     try:

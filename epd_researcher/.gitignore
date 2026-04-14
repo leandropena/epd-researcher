@@ -1,3 +1,8 @@
 .env
 __pycache__/
 .DS_Store
+.venv/
+context_runbook.md
+mock_docs_package.md
+publish_payloads.md
+publish_execution_result.json

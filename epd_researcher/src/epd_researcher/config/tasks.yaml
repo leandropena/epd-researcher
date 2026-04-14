@@ -1,17 +1,45 @@
-research_task:
+resolve_live_miro_context_task:
   description: >
-    Conduct a thorough research about {topic}
-    Make sure you find any interesting and relevant information given
-    the current year is {current_year}.
+    Prepare the runtime targeting strategy for Miro publication using:
+    board reference {target_board_reference} and frame title {target_frame_title}.
+    Explicitly enforce fresh context discovery before publish (re-run context_explore),
+    then describe how to resolve the current frame ID by title and avoid stale IDs.
+    Include a fallback strategy if multiple frames share the same title.
   expected_output: >
-    A list with 10 bullet points of the most relevant information about {topic}
-  agent: researcher
+    A concise markdown runbook with:
+    - validated targeting steps
+    - frame-resolution rules
+    - conflict/fallback handling
+    - placement coordinate strategy for 3 documents
+  agent: miro_context_resolver
 
-reporting_task:
+transform_mock_sources_task:
   description: >
-    Review the context you got and expand each topic into a full section for a report.
-    Make sure the report is detailed and contains any and all relevant information.
+    Transform these mock source files into document-ready narrative sections:
+    {source_files}.
+    Create one section per source and preserve any inline citation markers present
+    in raw content. Add an explicit citation block for each section containing
+    the exact source file path.
   expected_output: >
-    A fully fledged report with the main topics, each with a full section of information.
-    Formatted as markdown without '```'
-  agent: reporting_analyst
+    A markdown package containing exactly 3 document bodies (one per source file),
+    each with:
+    - title
+    - normalized narrative bullets
+    - visible citations
+    - citations section
+  agent: mock_data_transformer
+
+build_publish_payload_task:
+  description: >
+    Combine the context runbook and transformed content into an MCP publication
+    execution plan for a mock demo run. Produce one doc_create payload per source
+    file, include target miro_url pattern with current frame ID placeholder, and
+    assign non-overlapping x/y coordinates for each document.
+  expected_output: >
+    A final markdown checklist with:
+    - 3 payload blocks (Salesforce, Sentiment, Snowflake)
+    - frame-scoped miro_url template
+    - coordinate map
+    - post-publish verification checklist
+  agent: miro_publish_planner
+

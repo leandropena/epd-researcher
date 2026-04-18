@@ -4,7 +4,7 @@ Use this exact instruction:
 
 ```text
 Using the MCP plugin for Miro, send these 3 mocked data files to the same board and place them in the frame EPD-Docs:
-https://miro.com/app/board/uXjVGmGIQkE=/
+[INSERT YOUR FULL URL FOR THE MIRO BOARD HERE]
 
 Files:
 - crewai/crew-test/epd-researcher/epd_researcher/knowledge/salesforce_opportunity.json
